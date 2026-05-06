@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Unify Events - Discovery Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "secondary-container": "#dae2fd",
+                "on-primary-container": "#dfe3ff",
+                "on-error": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface": "#f8f9ff",
+                "on-error-container": "#93000a",
+                "on-surface": "#0b1c30",
+                "on-background": "#0b1c30",
+                "on-tertiary-container": "#72fec0",
+                "secondary-fixed": "#dae2fd",
+                "on-secondary-container": "#5c647a",
+                "inverse-on-surface": "#eaf1ff",
+                "on-tertiary-fixed": "#002113",
+                "on-primary-fixed": "#001452",
+                "surface-variant": "#d3e4fe",
+                "secondary": "#565e74",
+                "tertiary": "#005a3c",
+                "inverse-primary": "#b7c4ff",
+                "inverse-surface": "#213145",
+                "error": "#ba1a1a",
+                "surface-container-high": "#dce9ff",
+                "surface-container-highest": "#d3e4fe",
+                "background": "#f8f9ff",
+                "primary-fixed": "#dde1ff",
+                "outline-variant": "#c3c5d9",
+                "on-tertiary-fixed-variant": "#005236",
+                "on-primary-fixed-variant": "#0038b6",
+                "on-secondary": "#ffffff",
+                "surface-dim": "#cbdbf5",
+                "surface-bright": "#f8f9ff",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed": "#131b2e",
+                "tertiary-fixed": "#6ffbbe",
+                "on-secondary-fixed-variant": "#3f465c",
+                "tertiary-fixed-dim": "#4edea3",
+                "tertiary-container": "#007550",
+                "surface-container-low": "#eff4ff",
+                "secondary-fixed-dim": "#bec6e0",
+                "outline": "#737688",
+                "on-primary": "#ffffff",
+                "surface-tint": "#004ced",
+                "primary": "#003ec7",
+                "primary-fixed-dim": "#b7c4ff",
+                "primary-container": "#0052ff",
+                "surface-container-lowest": "#ffffff",
+                "on-surface-variant": "#434656",
+                "surface-container": "#e5eeff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "md": "24px",
+                "xs": "4px",
+                "lg": "40px",
+                "base": "8px",
+                "xl": "64px",
+                "container-max": "1280px",
+                "sm": "12px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "title-sm": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "display-lg": [
+                        "Inter"
+                ],
+                "label-caps": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "title-sm": [
+                        "18px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.3",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-caps": [
+                        "12px",
+                        {
+                                "lineHeight": "1",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .bento-large {
+            grid-column: span 2;
+        }
+        @media (max-width: 768px) {
+            .bento-large {
+                grid-column: span 1;
+            }
+        }
+        .ambient-shadow-level-1 {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-bright shadow-sm docked full-width top-0 z-50">
+<div class="flex justify-between items-center px-gutter w-full max-w-container-max mx-auto h-16">
+<div class="text-headline-md font-headline-md text-primary flex items-center gap-2">
+                Unify Events
+            </div>
+<nav class="hidden md:flex gap-md font-body-md text-body-md">
+<a class="text-primary border-b-2 border-primary pb-1 active:scale-95 transition-transform" href="#">Discover</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors active:scale-95 transition-transform" href="#">Feed</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors active:scale-95 transition-transform" href="#">Dashboard</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</div>
+<div class="hidden md:flex items-center text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</div>
+<button class="bg-primary text-on-primary font-title-sm text-title-sm px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors active:scale-95 transition-transform">
+                    Sign In
+                </button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="px-gutter py-xl max-w-container-max mx-auto flex flex-col items-center text-center space-y-lg relative overflow-hidden">
+<div class="absolute inset-0 bg-surface-container-low rounded-3xl -z-10 mt-8 mb-8 opacity-50"></div>
+<h1 class="font-display-lg text-display-lg text-on-background max-w-3xl mt-12">
+                Find your next hackathon, meetup, or workshop.
+            </h1>
+<p class="font-title-sm text-title-sm text-on-surface-variant max-w-2xl">
+                Curated events for developers, designers, and creators. Build your network and skills with the best global gatherings.
+            </p>
+<!-- Global Search Bar -->
+<div class="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-full flex items-center p-2 ambient-shadow-level-1 mt-8">
+<span class="material-symbols-outlined text-on-surface-variant ml-4" data-icon="search">search</span>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-background px-4 placeholder-on-surface-variant" placeholder="Search events, topics, or locations..." type="text"/>
+<button class="bg-primary text-on-primary font-title-sm text-title-sm px-6 py-3 rounded-full hover:bg-primary/90 transition-colors">
+                    Search
+                </button>
+</div>
+<div class="flex gap-4 flex-wrap justify-center mt-6">
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface px-3 py-1 rounded-full cursor-pointer hover:bg-surface-variant transition-colors">#React</span>
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface px-3 py-1 rounded-full cursor-pointer hover:bg-surface-variant transition-colors">#DesignSystems</span>
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface px-3 py-1 rounded-full cursor-pointer hover:bg-surface-variant transition-colors">#AI</span>
+<span class="font-label-caps text-label-caps bg-surface-container-high text-on-surface px-3 py-1 rounded-full cursor-pointer hover:bg-surface-variant transition-colors">#SanFrancisco</span>
+</div>
+</section>
+<!-- Content Layout -->
+<div class="max-w-container-max mx-auto px-gutter pb-xl flex flex-col md:flex-row gap-lg">
+<!-- Main Content Area -->
+<div class="flex-grow flex flex-col gap-xl w-full">
+<!-- Best for You -->
+<section>
+<div class="flex justify-between items-end mb-6 border-b border-outline-variant pb-2">
+<h2 class="font-headline-md text-headline-md text-on-background">Best for You</h2>
+<a class="font-body-sm text-body-sm text-primary hover:underline" href="#">View all recommendations</a>
+</div>
+<div class="bento-grid">
+<!-- Bento Large Card -->
+<div class="bento-large bg-surface-container-lowest rounded-xl border border-outline-variant ambient-shadow-level-1 overflow-hidden flex flex-col cursor-pointer group">
+<div class="h-48 bg-surface-container relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern, high-end technology conference stage illuminated by cool blue and bright white spotlights in a light-mode aesthetic. The setting is a minimalist, corporate auditorium with sleek lines and a large, high-resolution display screen in the background. The mood is professional, forward-thinking, and energetic, focusing on high-trust structural elements over cluttered details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBve-E2zbyww_wvO1LEt4WZKYp6P7XLLMAorNUgdJl7PtHg_XBDFmxBzVVNChth9wGI7MHeRyIQ2z3JviQbIJSEn-9-bgmwiXQgDlXoCT7KFl3mVzAOXfg4eD6iNrJVjDPOgB9lSUrsNVUsIyT69RYrnCam7k560gZRThZrrc7u2qhsa0QSM0_r81NgSgVmox7t9NS4Qtp-qGCYdEahL_CaHQxjj5YuRzqOPDobsWDDJa9XFYgoHenMEpWY7pIx2YASiftcRVvKOUQ"/>
+<div class="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1 rounded font-label-caps text-label-caps text-primary">FEATURED</div>
+</div>
+<div class="p-6 flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-title-sm text-title-sm text-on-background mb-2 group-hover:text-primary transition-colors">Global AI Hackathon 2024</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-4">Join top developers globally to build the next generation of AI tools over a continuous 48-hour sprint. Mentorship from industry leaders included.</p>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span> Oct 12 - 14</div>
+<div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span> San Francisco, CA</div>
+</div>
+</div>
+</div>
+<!-- Standard Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant ambient-shadow-level-1 overflow-hidden flex flex-col cursor-pointer group">
+<div class="h-32 bg-surface-container relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An elegant, minimalist workshop room with large glass windows letting in bright, natural daylight. The space features clean white tables, light grey ergonomic chairs, and subtle technological accents. The atmosphere is calm, collaborative, and highly professional, perfectly suited for a sophisticated design system workshop in a modern corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA0O0sCuWa7l9xJPy_0NJdnUIk6V42Y7qbtfzhVoU-OKGwdgrfyBXjRdbKHFKeuStGwI_bOSvUlWeWIn9BKMuN7Zw40XvUo6cW1vf_9N5c17699bH_KDhTIZUr5LdJJfXB5BC-3qWJjy8uNNYHgRl-J6nINeJ5vjYiM_c10seYzbp08bwVUtl5y_or-ve7crY-zW_mMdYsKGEf_XXsefnmsR601WvRxuEM6eoJOwZKG9ZhdStZPJHs_YKkdN_s293rUqWCk-DLqMk"/>
+</div>
+<div class="p-4 flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-title-sm text-title-sm text-on-background mb-1 group-hover:text-primary transition-colors">Design Systems Mastery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Intensive 1-day workshop.</p>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span> Nov 05</div>
+<div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="videocam">videocam</span> Virtual</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Now -->
+<section>
+<div class="flex justify-between items-end mb-6 border-b border-outline-variant pb-2">
+<h2 class="font-headline-md text-headline-md text-on-background">Trending Now</h2>
+<a class="font-body-sm text-body-sm text-primary hover:underline" href="#">Explore more</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Trend Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant ambient-shadow-level-1 p-4 flex flex-col gap-4 cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-lg flex items-center justify-center font-title-sm text-title-sm">1</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="bookmark_border">bookmark_border</span></button>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-background group-hover:text-primary transition-colors">Frontend Architecture Summit</h3>
+<div class="flex items-center gap-2 mt-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="group">group</span> 2.5k attending
+                                </div>
+</div>
+</div>
+<!-- Trend Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant ambient-shadow-level-1 p-4 flex flex-col gap-4 cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-surface-container-high text-on-surface rounded-lg flex items-center justify-center font-title-sm text-title-sm">2</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="bookmark_border">bookmark_border</span></button>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-background group-hover:text-primary transition-colors">Web3 Builders Mixer</h3>
+<div class="flex items-center gap-2 mt-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="group">group</span> 1.2k attending
+                                </div>
+</div>
+</div>
+<!-- Trend Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant ambient-shadow-level-1 p-4 flex flex-col gap-4 cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-surface-container-high text-on-surface rounded-lg flex items-center justify-center font-title-sm text-title-sm">3</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="bookmark_border">bookmark_border</span></button>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-background group-hover:text-primary transition-colors">UX/UI Portfolio Review</h3>
+<div class="flex items-center gap-2 mt-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="group">group</span> 850 attending
+                                </div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-lowest w-full py-xl border-t border-outline-variant mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-md">
+<div class="text-title-sm font-title-sm text-primary mb-4 md:mb-0">
+                Unify Events
+            </div>
+<nav class="flex flex-wrap justify-center gap-6 font-body-sm text-body-sm">
+<a class="text-on-secondary-container hover:text-primary underline transition-all" href="#">About</a>
+<a class="text-on-secondary-container hover:text-primary underline transition-all" href="#">Privacy Policy</a>
+<a class="text-on-secondary-container hover:text-primary underline transition-all" href="#">Terms of Service</a>
+<a class="text-on-secondary-container hover:text-primary underline transition-all" href="#">Help Center</a>
+<a class="text-on-secondary-container hover:text-primary underline transition-all" href="#">API</a>
+<a class="text-on-secondary-container hover:text-primary underline transition-all" href="#">Contact</a>
+</nav>
+<div class="font-body-sm text-body-sm text-on-surface mt-4 md:mt-0">
+                © 2024 Unify Events. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>
